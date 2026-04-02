@@ -3,7 +3,8 @@ import sqlite3
 import os
 
 app = Flask(__name__)
-
+with app.app_context():
+    init_db()
 def init_db():
     conn = sqlite3.connect('solar.db')
     c = conn.cursor()
